@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VALIDAÇÃO DE EMAIL</title>
+
+  <!-- Link para o arquivo CSS externo -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="logo-20tao.png">
+</head>
+<body>
+  <main class="card" role="main">
+    <header>
+      <h2>Cadastre-se com seu E-mail</h2>
+      <p class="lead">Informe um e-mail válido.</p>
+    </header>
+
+    <form id="formEmail" novalidate>
+      <div class="field">
+        <label for="email">E-mail:</label>
+        <input id="email" name="email" type="email" inputmode="email"
+               placeholder="Digite seu email: (ex:Fulano@hotmail.com)"
+               aria-describedby="mensagemErro"
+               autocomplete="email" required>
+        <span id="mensagemErro" class="erro" role="status" aria-live="polite"></span>
+      </div>
+
+      <div>
+        <button type="submit" id="btnEnviar">Enviar</button>
+      </div>
+    </form>
+
+    <div id="respostaVisivel" aria-hidden="true"></div>
+  </main>
+
+  <script>
+    // ===== Validação de E-mail =====
+    const form = document.getElementById('formEmail');
+    const inputEmail = document.getElementById('email');
+    const mensagemErro = document.getElementById('mensagemErro');
+    const respostaVisivel = document.getElementById('respostaVisivel');
+    const padraoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    inputEmail.addEventListener('input', () => {
+      mensagemErro.textContent = '';
+      respostaVisivel.textContent = '';
+      respostaVisivel.setAttribute('aria-hidden', 'true');
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = inputEmail.value.trim();
+
+     if (!email) {
+  mensagemErro.textContent = 'Por favor, preencha o campo de e-mail.';
+  inputEmail.classList.add('invalido');
+  inputEmail.classList.remove('valido');
+  inputEmail.focus();
+  return;
+}
+
+// Se for inválido
+if (!padraoEmail.test(email)) {
+  mensagemErro.textContent = 'Digite um e-mail válido (ex: fulano@hotmail.com).';
+  inputEmail.classList.add('invalido');
+  inputEmail.classList.remove('valido');
+  inputEmail.focus();
+  return;
+}
+
+// Se for válido
+mensagemErro.textContent = '';
+inputEmail.classList.remove('invalido');
+inputEmail.classList.add('valido');
+respostaVisivel.textContent = 'E-mail válido! Formulário enviado com sucesso.';
+respostaVisivel.className = 'sucesso';
+respostaVisivel.setAttribute('aria-hidden', 'false');
+
+      // Aqui você pode enviar o formulário (ex: form.submit();)
+    });
+  </script>
+</body>
+</html>

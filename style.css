@@ -1,0 +1,374 @@
+/* ---- Variáveis e reset leve ---- 
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-600: #1e40af;
+  --danger: #dc2626;
+  --success: #059669;
+  --radius: 12px;
+  --shadow: 0 6px 20px rgba(15,23,36,0.08);
+  --max-width: 520px;
+  --gap: 12px;
+  --transition: 180ms cubic-bezier(.2,.9,.3,1);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+ margin: 0;
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Primeiro GIF *
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("dragon-ball-goku-sparks-gif-preview-desktop-wallpaper.gif") no-repeat center center fixed;
+  background-size: cover;
+  opacity: 1;
+  z-index: 0;
+  animation: fade1 6s infinite;
+}
+
+/* Segundo GIF *
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("download.gif") no-repeat center center fixed;
+  background-size: cover;
+  opacity: 0;
+  z-index: 0;
+  animation: fade2 6s infinite;
+}
+
+/* ===== Transição de sobreposição ===== *
+@keyframes fade1 {
+  0%, 40% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes fade2 {
+  0%, 40% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+/* ---- Container ---- *
+.card {
+  width: 100%;
+  max-width: var(--max-width);
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+h2 {
+  margin: 0 40px 4px 0 ;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---- Formulário ---- *
+form {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 520px) {
+  form { grid-template-columns: 1fr; }
+  button { width: 100%; }
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input[type="email"] {
+  border: 1px solid rgba(37,99,235,0.1);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: linear-gradient(180deg, #fcfcfc 0%, #ffffff 100%);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+/*--- input padrão ---*
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(37, 100, 235, 0.329);
+  outline: none;
+}
+
+/* --- Modos de Validação ---
+
+input.invalido{
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220,38,38,0.2);
+}
+
+input.valido{
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px rgba (5,150,105,0.2);
+}
+/* ---- Mensagens ---- 
+.erro {
+  color: var(--danger);
+  font-size: 0.9rem;
+  min-height: 1.2em;
+
+
+}
+.sucesso {
+  color: var(--success);
+  font-size: 0.95rem;
+}
+
+/* ---- Botão ---- 
+button {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-600) 100%);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(37,99,235,0.12);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(240, 38, 3, 0.16);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus {
+  outline: 3px solid rgba(185, 48, 7, 0.12);
+  outline-offset: 2px;
+}  
+
+
+/* ---- Variáveis e reset leve ---- */
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-600: #1e40af;
+  --danger: #dc2626;
+  --success: #059669;
+  --radius: 12px;
+  --shadow: 0 6px 20px rgba(15,23,36,0.08);
+  --max-width: 520px;
+  --gap: 12px;
+  --transition: 180ms cubic-bezier(.2,.9,.3,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+/* ---- Fundo com transição de GIFs ---- */
+body {
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* Primeiro GIF */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("dragon-ball-goku-sparks-gif-preview-desktop-wallpaper.gif") no-repeat center center fixed;
+  background-size: cover;
+  opacity: 1;
+  z-index: 0;
+  animation: fade1 10s infinite ease-in-out;
+}
+
+/* Segundo GIF */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("download.gif") no-repeat center center fixed;
+  background-size: cover;
+  opacity: 1;
+  z-index: 0;
+  animation: fade2 10s infinite ease-in-out;
+}
+
+/* ---- Animações de transição ---- */
+@keyframes fade1 {
+  0%, 45% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+
+@keyframes fade2 {
+  0%, 45% { opacity: 0; }
+  55%, 100% { opacity: 1; }
+}
+ 
+
+/* ---- Container ---- */
+.card {
+  width: 100%;
+  max-width: var(--max-width);
+  background: rgba(255, 255, 255, 0.63);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Título e texto ---- */
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.849);
+}
+
+.lead {
+  color: rgb(64, 16, 78);
+  font-size: 0.95rem;
+}
+
+/* ---- Formulário ---- */
+form {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 45 12px;
+  align-items: start;
+}
+
+@media (max-width: 520px) {
+  form { grid-template-columns: 1fr; }
+  button { width: 100%; }
+}
+
+label {
+  display: block;
+  font-size: 0.94rem;
+  color: rgb(0, 0, 0);
+  margin-bottom: 6px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* ---- Input ---- */
+input[type="email"] {
+  border: 1px solid rgba(8, 37, 100, 0.664);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: linear-gradient(180deg, #fcfcfcb2 0%, #ffffff 100% opacity(0.7));
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+/*--- input padrão ---*/
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(37, 100, 235, 0.3);
+  outline: none;
+}
+
+/* --- Modos de Validação ---*/
+input.invalido {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 4px rgba(220,38,38,0.25);
+}
+
+input.valido {
+  border-color: var(--success);
+  box-shadow: 0 0 0 4px rgba(5,150,105,0.25);
+}
+
+/* ---- Mensagens ---- */
+.erro {
+  color: var(--danger);
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+
+.sucesso {
+  color: var(--success);
+  font-size: 0.95rem;
+}
+
+/* ---- Botão ---- */
+button {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-600) 100%);
+  color: rgb(255, 255, 255);
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(90, 167, 238, 0.411);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(40, 102, 235, 0.212);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus {
+  outline: 5px solid rgba(37, 100, 235, 0.096);
+  outline-offset: 2px;
+}
